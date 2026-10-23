@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  aegisrisk-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aegisrisk-ai-platform
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - APP_BASE_URL=http://localhost:3000
+      - API_BASE_URL=http://localhost:3000/api/v1
+      - JWT_SECRET=aegis_jwt_prod_secret_key_32_characters_minimum_security_req!
+      - JWT_REFRESH_SECRET=aegis_refresh_jwt_prod_secret_key_32_characters_min!
+      - COOKIE_SECRET=aegis_cookie_signing_prod_key_32_chars_security_val!
+      - SESSION_SECRET=aegis_session_encryption_prod_key_32_chars_long!
+      - RAZORPAY_KEY_ID=rzp_live_aegis_merchant_key
+      - RAZORPAY_KEY_SECRET=rzp_live_secret_for_webhook_signature_verification
+      - RAZORPAY_WEBHOOK_SECRET=webhook_secret_hmac_sha256_verification_key_32c
+      - DB_FILE_PATH=/app/server/data/aegisrisk.sqlite
+    volumes:
+      - aegis-data:/app/server/data
+      - aegis-uploads:/app/server/uploads
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:3000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  aegis-data:
+    driver: local
+  aegis-uploads:
+    driver: local

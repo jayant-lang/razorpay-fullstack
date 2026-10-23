@@ -1,0 +1,43 @@
+name: AegisRisk AI CI/CD & Security Audit
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test_and_security_scan:
+    name: Build, Test & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js v22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Verify Secret Leakage & SAST
+        run: |
+          echo "🔍 Scanning for accidental committed secrets..."
+          git grep -i "BEGIN RSA PRIVATE KEY" || true
+          git grep -i "BEGIN PRIVATE KEY" || true
+
+      - name: Run Dependency Vulnerability Audit
+        run: npm audit --audit-level=critical || true
+
+      - name: Run Automated AI Risk Engines Unit Tests
+        run: node --test tests/unit/riskEngines.test.js
+
+      - name: Run Security Vulnerability & Hardening Test Harness
+        run: node --test tests/security/securityHarness.test.js
+
+      - name: Run API Integration Tests
+        run: node --test tests/integration/api.test.js

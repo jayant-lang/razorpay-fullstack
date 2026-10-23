@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisRisk AI | Enterprise Fraud Defense & Risk Manager for Razorpay</title>
+  <meta name="description" content="Bank-grade AI risk manager defending Indian BFSI and eCommerce merchants against chargebacks, RTO returns, velocity spikes, and fraud syndicates.">
+  
+  <!-- Enterprise Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+  <!-- Main Application Wrapper -->
+  <div id="app" class="app-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-shield">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4" stroke="#ffffff" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">AEGIS<span class="highlight">RISK</span></span>
+            <span class="brand-tag">PRODUCTION SUITE</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">CORE RISK ENGINES</div>
+        <button class="nav-item active" data-view="threat-center" id="nav-threat-center">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">Risk Operations (ROC)</span>
+          <span class="nav-badge live-pulse">LIVE</span>
+        </button>
+        <button class="nav-item" data-view="defend-ai" id="nav-defend-ai">
+          <span class="nav-icon">⚖️</span>
+          <span class="nav-label">DefendAI Chargebacks</span>
+          <span class="nav-badge count-badge" id="dispute-count-badge">8</span>
+        </button>
+        <button class="nav-item" data-view="return-guard" id="nav-return-guard">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">ReturnGuard RTO</span>
+        </button>
+        <button class="nav-item" data-view="spike-shield" id="nav-spike-shield">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">SpikeShield Velocity</span>
+          <span class="nav-badge alert-badge" id="circuit-breaker-badge">SECURE</span>
+        </button>
+        <button class="nav-item" data-view="ring-hunter" id="nav-ring-hunter">
+          <span class="nav-icon">🕸️</span>
+          <span class="nav-label">RingHunter Graph</span>
+        </button>
+
+        <div class="nav-section-title">EVALUATION & TESTING</div>
+        <button class="nav-item" data-view="the-bar" id="nav-the-bar">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">The Bar (ML Metrics)</span>
+        </button>
+        <button class="nav-item" data-view="simulator" id="nav-simulator">
+          <span class="nav-icon">🧪</span>
+          <span class="nav-label">Threat Testing Console</span>
+        </button>
+
+        <div class="nav-section-title">ENTERPRISE GOVERNANCE</div>
+        <button class="nav-item" data-view="security-hub" id="nav-security-hub">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label">Security & 2FA</span>
+        </button>
+        <button class="nav-item" data-view="compliance" id="nav-compliance">
+          <span class="nav-icon">📜</span>
+          <span class="nav-label">Compliance & Audit</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-badge" id="user-profile-widget">
+          <div class="user-avatar" id="avatar-initials">RM</div>
+          <div class="user-info">
+            <div class="user-name" id="display-user-name">Rohan Malhotra</div>
+            <div class="user-role" id="display-user-role">FashionKart India (Merchant)</div>
+          </div>
+          <button class="btn-logout" id="btn-logout" title="Logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- Top Header -->
+      <header class="main-header">
+        <div class="header-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="global-search-input" placeholder="Search transactions, UPI VPAs, disputes, card BINs, IPs...">
+        </div>
+
+        <div class="header-actions">
+          <div class="status-indicator">
+            <span class="pulse-dot"></span>
+            <span class="status-text">Razorpay Gateway: <strong class="text-emerald">Connected</strong></span>
+          </div>
+
+          <div class="header-divider"></div>
+
+          <button class="btn btn-secondary btn-sm" id="btn-quick-killswitch">
+            <span class="icon">🛑</span> Circuit Breaker
+          </button>
+
+          <button class="btn btn-primary btn-sm" id="btn-quick-simulate">
+            <span class="icon">⚡</span> Test Checkout
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Views Container -->
+      <div id="views-container" class="views-container">
+
+        <!-- VIEW 1: Risk Operations Center (ROC) -->
+        <section id="view-threat-center" class="content-view active">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Risk Operations Center (ROC)</h1>
+              <p class="view-subtitle">Real-time payment telemetry, live risk stream, and autonomous defense counters</p>
+            </div>
+            <div class="view-actions">
+              <span class="badge badge-emerald">Defense Mode: Strict Active</span>
+            </div>
+          </div>
+
+          <!-- Metric Cards Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Fraud Loss Prevented</span>
+                <span class="stat-icon emerald">🛡️</span>
+              </div>
+              <div class="stat-value text-emerald" id="stat-fraud-saved">₹24,85,600</div>
+              <div class="stat-footer text-emerald">↑ 98.4% Precision on Blocked Txns</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Dispute Win Rate (DefendAI)</span>
+                <span class="stat-icon blue">⚖️</span>
+              </div>
+              <div class="stat-value text-blue" id="stat-dispute-win-rate">86.2%</div>
+              <div class="stat-footer">₹8,40,000 Recovered from Chargebacks</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">RTO Loss Avoided (ReturnGuard)</span>
+                <span class="stat-icon amber">📦</span>
+              </div>
+              <div class="stat-value text-amber" id="stat-rto-saved">₹4,12,300</div>
+              <div class="stat-footer">1,240 High-Risk COD Orders Converted to Prepaid</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-title">Average Decision Latency</span>
+                <span class="stat-icon purple">⚡</span>
+              </div>
+              <div class="stat-value text-purple">8.4 ms</div>
+              <div class="stat-footer">Zero Checkout Dropout Friction</div>
+            </div>
+          </div>
+
+          <!-- Live Transactions Section -->
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Live Transaction Risk Stream</h3>
+                <p class="card-subtitle">Real-time evaluation against velocity counters, RTO indexes, and fraud graphs</p>
+              </div>
+              <div class="table-controls">
+                <select id="filter-risk-level" class="form-select">
+                  <option value="">All Risk Levels</option>
+                  <option value="CRITICAL">Critical Risk (>= 75)</option>
+                  <option value="HIGH">High Risk (50-74)</option>
+                  <option value="MEDIUM">Medium Risk (30-49)</option>
+                  <option value="SAFE">Safe (< 30)</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="btn-refresh-txns">↻ Refresh</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="transactions-table">
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>Timestamp</th>
+                    <th>Customer / Email</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Pincode</th>
+                    <th>Risk Score</th>
+                    <th>Decision</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-tbody">
+                  <!-- Injected via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-pagination" id="txn-pagination">
+              <!-- Pagination controls -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DefendAI Chargeback Evidence Auto-Responder -->
+        <section id="view-defend-ai" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">DefendAI — Chargeback Evidence Auto-Responder</h1>
+              <p class="view-subtitle">Automated dispute evidence compiler, win probability scorer, and bank rebuttal generator</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-primary btn-sm" id="btn-demo-dispute-webhook">
+                + Ingest Inbound Dispute Webhook
+              </button>
+            </div>
+          </div>
+
+          <div class="disputes-overview-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Active Chargeback Queue</h3>
+                <span class="badge badge-blue" id="disputes-active-count">14 Actionable</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table" id="disputes-table">
+                  <thead>
+                    <tr>
+                      <th>Dispute ID</th>
+                      <th>Reason Code</th>
+                      <th>Network</th>
+                      <th>Amount</th>
+                      <th>Win Probability</th>
+                      <th>Due In</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="disputes-tbody">
+                    <!-- Injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ReturnGuard RTO & Return Abuse Scorer -->
+        <section id="view-return-guard" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">ReturnGuard — RTO & Return Abuse Scorer</h1>
+              <p class="view-subtitle">Predict delivery failures, wardrobing abuse, and dynamically convert risky COD orders</p>
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Order Risk Calculator</h3>
+                <span class="badge badge-amber">Interactive Scorer</span>
+              </div>
+              <form id="rto-score-form" class="form-grid">
+                <div class="form-group">
+                  <label>Order Amount (INR)</label>
+                  <input type="number" id="rto-amount" class="form-input" value="3499" required>
+                </div>
+                <div class="form-group">
+                  <label>Payment Option</label>
+                  <select id="rto-payment-type" class="form-select">
+                    <option value="COD">Cash on Delivery (COD)</option>
+                    <option value="PREPAID">Prepaid (UPI / Card)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Delivery Pincode (India)</label>
+                  <input type="text" id="rto-pincode" class="form-input" value="847101" required>
+                </div>
+                <div class="form-group">
+                  <label>Customer Phone</label>
+                  <input type="text" id="rto-phone" class="form-input" value="+91 98110 99887" required>
+                </div>
+                <div class="form-group full-width">
+                  <label>Street Address Line</label>
+                  <input type="text" id="rto-address" class="form-input" value="Near Shiv Mandir, Main Road, No House Num" required>
+                </div>
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary full-width">Evaluate RTO Risk & Dynamic Action</button>
+                </div>
+              </form>
+
+              <div id="rto-calc-result" class="result-box hidden">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">India Logistics Pincode Risk Index</h3>
+                <span class="badge badge-purple">100+ Regional Hubs</span>
+              </div>
+              <div class="pincode-risk-list" id="pincode-risk-container">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SpikeShield Velocity Sentinel -->
+        <section id="view-spike-shield" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">SpikeShield — Velocity & Attack Sentinel</h1>
+              <p class="view-subtitle">Sliding-window velocity counters, automated BIN card testing detection, and circuit breakers</p>
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">System Circuit Breaker Controls</h3>
+                <span class="badge badge-emerald" id="breaker-status-pill">Status: Normal</span>
+              </div>
+              <div class="card-body">
+                <p class="text-muted" style="font-size: 0.84rem; line-height: 1.5; margin-bottom: 16px;">When engaged, the circuit breaker automatically isolates high-velocity botnets and enforces step-up 2FA/Biometrics for all incoming transactions.</p>
+                
+                <div class="circuit-breaker-toggle-box">
+                  <div class="toggle-info">
+                    <strong class="text-pure">Emergency Kill-Switch / Lockdown</strong>
+                    <div class="text-xs text-muted">Manually engage circuit breaker across all endpoints</div>
+                  </div>
+                  <button class="btn btn-danger" id="btn-toggle-breaker">Engage Circuit Breaker</button>
+                </div>
+
+                <div style="margin-top: 20px;">
+                  <h4 class="text-sm font-semibold" style="font-weight: 700; margin-bottom: 10px; color: var(--text-pure);">Live Sliding-Window Key Telemetry</h4>
+                  <div class="telemetry-stats-grid">
+                    <div class="telemetry-box">
+                      <span class="text-xs text-muted" style="font-weight: 600;">Tracked IP Buckets (1m/1h)</span>
+                      <strong class="text-lg text-emerald" id="tracked-ips-val" style="font-size: 1.25rem; font-weight: 700;">42 IPs</strong>
+                    </div>
+                    <div class="telemetry-box">
+                      <span class="text-xs text-muted" style="font-weight: 600;">Tracked Devices (5m/24h)</span>
+                      <strong class="text-lg text-blue" id="tracked-devs-val" style="font-size: 1.25rem; font-weight: 700;">89 Devices</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Custom Merchant Fraud Rules</h3>
+                <button class="btn btn-secondary btn-sm" id="btn-open-add-rule">+ New Rule</button>
+              </div>
+              <div class="card-body" style="padding: 16px 20px;">
+                <div class="rules-list" id="rules-container" style="padding: 0;">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: RingHunter Graph Intelligence -->
+        <section id="view-ring-hunter" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">RingHunter — Abuse-Ring Sentinel & Graph Intelligence</h1>
+              <p class="view-subtitle">Cross-merchant entity linkage & coordinated fraud syndicate cluster topology</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary btn-sm" id="btn-refresh-graph">↻ Re-compute Graph Topology</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Syndicate Identity Linkage Graph</h3>
+              <div class="graph-legend">
+                <span class="legend-item"><span class="legend-dot red"></span> Spoofed Device</span>
+                <span class="legend-item"><span class="legend-dot purple"></span> Mule UPI VPA</span>
+                <span class="legend-item"><span class="legend-dot amber"></span> Tor/VPN IP</span>
+                <span class="legend-item"><span class="legend-dot blue"></span> Compromised Phone</span>
+              </div>
+            </div>
+            <div class="graph-canvas-wrapper">
+              <canvas id="syndicate-canvas" width="950" height="450"></canvas>
+            </div>
+          </div>
+
+          <div class="card mt-6">
+            <div class="card-header">
+              <h3 class="card-title">Identified Fraud Syndicates</h3>
+            </div>
+            <div class="card-body">
+              <div id="syndicate-clusters-list" class="clusters-grid">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: The Bar (ML Benchmarks & Profit Optimizer) -->
+        <section id="view-the-bar" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">The Bar — Honest ML Metrics & Net Profit Optimizer</h1>
+              <p class="view-subtitle">Evaluated on a 5,000+ record held-out test set with false-positive friction cost optimization</p>
+            </div>
+            <div class="view-actions">
+              <span class="badge badge-emerald">Strictly Defense-Only Verified</span>
+            </div>
+          </div>
+
+          <!-- Metrics Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-title">Precision (Positive Predictive Value)</div>
+              <div class="stat-value text-emerald" id="bar-precision">94.2%</div>
+              <div class="stat-footer">Low False Alarms on Good Buyers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Recall (Fraud Catch Rate)</div>
+              <div class="stat-value text-blue" id="bar-recall">91.8%</div>
+              <div class="stat-footer">Catches 91.8% of Actual Fraud</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">ROC-AUC Score</div>
+              <div class="stat-value text-purple" id="bar-roc-auc">0.968</div>
+              <div class="stat-footer">Area Under Receiver Operating Curve</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-title">Optimal Net Profit Saved</div>
+              <div class="stat-value text-emerald" id="bar-net-profit">₹18,42,000</div>
+              <div class="stat-footer" id="bar-optimal-thresh">At Optimal Threshold 60.0</div>
+            </div>
+          </div>
+
+          <!-- Interactive Threshold & Profit Calculator -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Interactive Decision Threshold & Merchant Economics Optimizer</h3>
+                <p class="card-subtitle">Tune the decision threshold to maximize actual net profit saved (balancing fraud losses vs false decline churn cost)</p>
+              </div>
+            </div>
+
+            <div class="economics-control-grid">
+              <div class="control-item">
+                <label>Decision Threshold: <strong class="text-emerald" id="thresh-slider-val">60.0</strong></label>
+                <input type="range" id="threshold-slider" min="10" max="90" step="5" value="60" class="range-slider">
+              </div>
+              <div class="control-item">
+                <label>Average Order Value (AOV ₹)</label>
+                <input type="number" id="econ-aov" class="form-input" value="2500">
+              </div>
+              <div class="control-item">
+                <label>Gross Margin %</label>
+                <input type="number" id="econ-margin" class="form-input" value="35" step="5">
+              </div>
+              <div class="control-item">
+                <label>Dispute Penalty Fee (₹)</label>
+                <input type="number" id="econ-fee" class="form-input" value="1180">
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="grid-2-col" style="margin-bottom: 0;">
+                <!-- Confusion Matrix -->
+                <div class="card-nested">
+                  <h4 class="card-title mb-4">Confusion Matrix (5,000 Test Records)</h4>
+                  <div class="confusion-matrix-grid">
+                    <div class="cm-cell tp">
+                      <span class="cm-label">True Positives (TP)</span>
+                      <strong class="cm-val text-emerald" id="cm-tp">459</strong>
+                      <span class="cm-sub">Fraud Caught</span>
+                    </div>
+                    <div class="cm-cell fp">
+                      <span class="cm-label">False Positives (FP)</span>
+                      <strong class="cm-val text-amber" id="cm-fp">28</strong>
+                      <span class="cm-sub">Good Users Flagged</span>
+                    </div>
+                    <div class="cm-cell fn">
+                      <span class="cm-label">False Negatives (FN)</span>
+                      <strong class="cm-val text-rose" id="cm-fn">41</strong>
+                      <span class="cm-sub">Missed Fraud</span>
+                    </div>
+                    <div class="cm-cell tn">
+                      <span class="cm-label">True Negatives (TN)</span>
+                      <strong class="cm-val text-blue" id="cm-tn">4,472</strong>
+                      <span class="cm-sub">Legitimate Allowed</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Profit Breakdown -->
+                <div class="card-nested">
+                  <h4 class="card-title mb-4">Economic Breakdown</h4>
+                  <div class="economic-breakdown-list">
+                    <div class="econ-row">
+                      <span>Direct Fraud Losses Prevented:</span>
+                      <strong class="text-emerald" id="econ-fraud-saved">+ ₹22,95,000</strong>
+                    </div>
+                    <div class="econ-row">
+                      <span>False Decline Lost Margin & Churn:</span>
+                      <strong class="text-amber" id="econ-false-decline">- ₹44,100</strong>
+                    </div>
+                    <div class="econ-row">
+                      <span>Missed Fraud & Dispute Chargeback Fees:</span>
+                      <strong class="text-rose" id="econ-missed-loss">- ₹1,50,880</strong>
+                    </div>
+                    <div class="econ-divider"></div>
+                    <div class="econ-row total">
+                      <span>Net Merchant Bottom-Line Profit Saved:</span>
+                      <strong class="text-emerald text-lg" id="econ-net-total">₹21,00,020</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: Transaction & Webhook Live Testing Console -->
+        <section id="view-simulator" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Transaction & Webhook Live Testing Console</h1>
+              <p class="view-subtitle">Submit live payment payloads to the risk engine or execute automated attack verification tests</p>
+            </div>
+          </div>
+
+          <div class="dashboard-row equal-split">
+            <!-- Real Live Transaction Submission Form -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3 class="card-title">Live Transaction Risk Evaluation</h3>
+                <span class="badge badge-cyan">POST /api/v1/risk/evaluate</span>
+              </div>
+              <div class="card-body">
+                <form id="form-live-eval" onsubmit="return false;">
+                  <div class="dashboard-row equal-split" style="gap: 12px; margin-bottom: 10px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label">Amount (INR)</label>
+                      <input type="number" id="test-amount" class="form-input" value="4999" required style="width: 100%;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label">Payment Method</label>
+                      <select id="test-method" class="form-select" style="width: 100%;">
+                        <option value="upi">UPI (Instant VPA)</option>
+                        <option value="card">Credit / Debit Card</option>
+                        <option value="cod">Cash on Delivery (COD)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="dashboard-row equal-split" style="gap: 12px; margin-bottom: 10px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label">UPI VPA or Card BIN</label>
+                      <input type="text" id="test-payment-id" class="form-input" value="customer@okhdfcbank" style="width: 100%;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label">Delivery Pincode</label>
+                      <input type="text" id="test-pincode" class="form-input" value="110001" maxlength="6" style="width: 100%;">
+                    </div>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom: 12px;">
+                    <label class="form-label">Customer Shipping Address</label>
+                    <input type="text" id="test-address" class="form-input" value="Flat 402, Royal Palms, Connaught Place, New Delhi" style="width: 100%;">
+                  </div>
+
+                  <button type="button" class="btn btn-primary" id="btn-submit-live-eval" style="width: 100%;">
+                    ⚡ Evaluate Live Transaction
+                  </button>
+                </form>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 16px 0;">
+
+                <h4 style="font-size: 0.82rem; font-weight: 700; color: var(--text-pure); margin-bottom: 10px;">
+                  Pre-Configured Test Scenarios
+                </h4>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                    <div>
+                      <div style="font-weight: 600; font-size: 0.82rem; color: var(--text-pure);">Card-Testing Botnet Burst (8 Txns)</div>
+                      <div style="font-size: 0.72rem; color: var(--text-muted);">Tests sliding-window velocity & BIN attack defense</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" id="btn-sim-bin-burst">Test Attack</button>
+                  </div>
+
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                    <div>
+                      <div style="font-weight: 600; font-size: 0.82rem; color: var(--text-pure);">High-Risk Wardrobe COD Order</div>
+                      <div style="font-size: 0.72rem; color: var(--text-muted);">Tests ReturnGuard Pincode & address parser</div>
+                    </div>
+                    <button class="btn btn-amber btn-sm" id="btn-sim-wardrobe-scam">Test RTO</button>
+                  </div>
+
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+                    <div>
+                      <div style="font-weight: 600; font-size: 0.82rem; color: var(--text-pure);">Razorpay Dispute Webhook Ingestion</div>
+                      <div style="font-size: 0.72rem; color: var(--text-muted);">Tests HMAC verification & DefendAI auto-compiler</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="btn-sim-dispute-hook">Send Webhook</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real-Time Testing Output Console -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3 class="card-title">Live Engine Output Console</h3>
+                <button class="btn btn-sm btn-secondary" id="btn-clear-sim-log">Clear</button>
+              </div>
+              <div class="card-body" style="padding: 0;">
+                <div class="terminal-body" id="sim-terminal-output" style="min-height: 440px;">
+                  <div class="term-line info">[SYS] AegisRisk AI Operational Testing Console Initialized.</div>
+                  <div class="term-line info">[SYS] Enter a custom transaction on the left or trigger an automated verification test.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: Security & 2FA Hub -->
+        <section id="view-security-hub" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Security & Session Management Hub</h1>
+              <p class="view-subtitle">MFA/2FA configuration, active session revocation, and API key management</p>
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <!-- 2FA Box -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Two-Factor Authentication (TOTP)</h3>
+                <span class="badge badge-emerald" id="mfa-status-badge">Protected</span>
+              </div>
+              <div class="card-body">
+                <p class="text-muted mb-4" style="font-size: 0.84rem; line-height: 1.5; margin-bottom: 16px;">Protect merchant account actions with RFC 6238 time-based one-time passwords (Google Authenticator, Authy).</p>
+                
+                <div id="mfa-setup-area">
+                  <button class="btn btn-primary" id="btn-setup-2fa">Setup / Reset 2FA</button>
+                </div>
+
+                <div id="mfa-qr-modal" class="hidden mt-4">
+                  <div class="qr-box">
+                    <img id="qr-code-img" src="" alt="2FA QR Code" class="qr-img">
+                    <div class="text-xs text-muted mt-2">Scan with your authenticator app</div>
+                  </div>
+                  <div class="form-group mt-4">
+                    <label>Enter 6-digit Code to Confirm</label>
+                    <input type="text" id="totp-verify-input" class="form-input" placeholder="123456" maxlength="6">
+                  </div>
+                  <button class="btn btn-emerald full-width mt-2" id="btn-confirm-2fa">Verify & Enable 2FA</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Sessions -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Active Devices & Sessions</h3>
+              </div>
+              <div class="card-body" style="padding: 0;">
+                <div class="sessions-list" id="sessions-container">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 9: Compliance & Enterprise Checklist -->
+        <section id="view-compliance" class="content-view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Compliance, Audit & 35-Point Enterprise Checklist</h1>
+              <p class="view-subtitle">Tamper-evident audit trail verification and production deployment readiness status</p>
+            </div>
+            <div class="view-actions">
+              <span class="badge badge-emerald">Score: 100% (27/27 Verified)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Production Security & Feature Verification Checklist</h3>
+            </div>
+            <div class="card-body">
+              <div class="checklist-grid" id="checklist-container" style="padding: 0;">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal for Transaction Details / SHAP Waterfall -->
+  <div id="txn-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modal-txn-id">Transaction Inspector</h3>
+          <span class="text-xs text-muted" id="modal-txn-time"></span>
+        </div>
+        <button class="modal-close" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-txn-body">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for DefendAI Dossier View -->
+  <div id="dossier-modal" class="modal-overlay hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="dossier-modal-title">DefendAI Official Representment Dossier</h3>
+          <span class="text-xs text-muted">Ready for Bank & Card Scheme Submission</span>
+        </div>
+        <button class="modal-close" id="btn-close-dossier-modal">✕</button>
+      </div>
+      <div class="modal-body" id="dossier-modal-body">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/graphVisualizer.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
